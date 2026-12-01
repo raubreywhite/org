@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 2026.12.01
+
+- [`initialize_project()`](https://www.rwhite.no/org/reference/initialize_project.md)
+  has the new argument `packages_missing_ok`, a character vector of
+  package names that may be missing on this computer. The
+  missing-package check ignores them, and
+  `install_missing_packages = TRUE` does not install them. Use it when
+  only the computer with the real data has a package, for example `qs`.
+
 ## Version 2026.11.19
 
 - [`sort_for_sourcing()`](https://www.rwhite.no/org/reference/sort_for_sourcing.md)

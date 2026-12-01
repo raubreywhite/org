@@ -20,6 +20,7 @@ initialize_project(
   encode_from = "UTF-8",
   encode_to = "latin1",
   results_subfolder = NULL,
+  packages_missing_ok = character(),
   ...
 )
 ```
@@ -93,6 +94,16 @@ initialize_project(
   be absolute and MUST NOT contain `..`, and `results` MUST also be
   given. The default, `NULL`, gives the folder with today's date.
 
+- packages_missing_ok:
+
+  Character vector of package names that may be missing on this
+  computer. The missing-package check ignores them, and
+  `install_missing_packages = TRUE` does not install them. Use it when
+  the code needs a package that only the computer with the real data
+  has, for example `"qs"`. Default is
+  [`character()`](https://rdrr.io/r/base/character.html), which ignores
+  no package.
+
 - ...:
 
   Additional named arguments for other project folders (e.g., data, raw,
@@ -126,7 +137,8 @@ order.
 4.  Stops if any file holds more code lines than `max_loc_per_file`.
 
 5.  Stops if a package the code needs is missing, or installs it when
-    `install_missing_packages` is `TRUE`.
+    `install_missing_packages` is `TRUE`. It ignores each package in
+    `packages_missing_ok`.
 
 6.  Sources all .R files from the specified directories, in the order
     that the section "Sourcing order" gives.
@@ -185,15 +197,15 @@ proj <- org::initialize_project(
   raw = file.path(tempdir(), "org_init_example", "raw")
 )
 #> You are NOT sourcing into .GlobalEnv. All functions will be sourced into an environment that is returned from this function.
-#> Sourcing all code inside /tmp/RtmpGLbeQp/org_init_example/analysis3/R into 
+#> Sourcing all code inside /tmp/RtmpuETRAK/org_init_example/analysis3/R into 
 
 # Folder locations, both on the returned environment and on org::project
 proj$results_today # Today's results folder
-#> [1] "/tmp/RtmpGLbeQp/org_init_example/results/2026-11-17/"
+#> [1] "/tmp/RtmpuETRAK/org_init_example/results/2026-12-01/"
 proj$raw # Raw data folder
-#> [1] "/tmp/RtmpGLbeQp/org_init_example/raw/"
+#> [1] "/tmp/RtmpuETRAK/org_init_example/raw/"
 org::project$results_today
-#> [1] "/tmp/RtmpGLbeQp/org_init_example/results/2026-11-17/"
+#> [1] "/tmp/RtmpuETRAK/org_init_example/results/2026-12-01/"
 
 # Everything in home/R/ has been sourced into `env`
 proj$env$greet()
@@ -206,9 +218,9 @@ proj <- org::initialize_project(
   results_subfolder = "v01"
 )
 #> You are NOT sourcing into .GlobalEnv. All functions will be sourced into an environment that is returned from this function.
-#> Sourcing all code inside /tmp/RtmpGLbeQp/org_init_example/analysis3/R into 
+#> Sourcing all code inside /tmp/RtmpuETRAK/org_init_example/analysis3/R into 
 proj$results_today
-#> [1] "/tmp/RtmpGLbeQp/org_init_example/results/v01/"
+#> [1] "/tmp/RtmpuETRAK/org_init_example/results/v01/"
 
 unlink(file.path(tempdir(), "org_init_example"), recursive = TRUE)
 ```
