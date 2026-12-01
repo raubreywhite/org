@@ -1,6 +1,6 @@
 Package: org
 Title: Organising Projects
-Version: 2026.11.19
+Version: 2026.12.01
 Authors@R:
     c(
       person(

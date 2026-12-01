@@ -43,24 +43,49 @@ extract_packages <- function(paths) {
   return(sort(unique(c(lib_pkgs, ns_pkgs))))
 }
 
+#' Check the packages that may be missing
+#'
+#' @param packages_missing_ok Any object.
+#' @return `NULL`, invisibly. Stops if `packages_missing_ok` is not a
+#'   character vector of package names.
+#' @noRd
+check_packages_missing_ok <- function(packages_missing_ok) {
+  if (
+    !is.character(packages_missing_ok) ||
+      anyNA(packages_missing_ok) ||
+      any(packages_missing_ok == "")
+  ) {
+    stop(
+      "`packages_missing_ok` must be a character vector of package names, ",
+      "with no NA and no empty string.",
+      call. = FALSE
+    )
+  }
+  return(invisible(NULL))
+}
+
 #' Find missing packages referenced in R files
 #'
 #' @param paths Character vector of file or directory paths to scan.
+#' @param packages_missing_ok Character vector of package names that may be
+#'   missing. `find_missing_packages()` does not return them.
 #' @return Character vector of missing package names.
 #' @keywords internal
-find_missing_packages <- function(paths) {
+find_missing_packages <- function(paths, packages_missing_ok = character()) {
   pkgs <- extract_packages(paths)
   installed <- utils::installed.packages()[, "Package"]
   base_pkgs <- rownames(utils::installed.packages(priority = "base"))
-  return(setdiff(pkgs, c(installed, base_pkgs)))
+  return(setdiff(pkgs, c(installed, base_pkgs, packages_missing_ok)))
 }
 
 #' Error if packages are missing
 #'
 #' @param paths Character vector of file or directory paths to scan.
+#' @param packages_missing_ok Character vector of package names that may be
+#'   missing.
 #' @keywords internal
-check_missing_packages <- function(paths) {
-  missing <- find_missing_packages(paths)
+check_missing_packages <- function(paths, packages_missing_ok = character()) {
+  missing <- find_missing_packages(paths, packages_missing_ok)
   if (length(missing) > 0) {
     stop(
       "Missing packages: ",
@@ -74,10 +99,15 @@ check_missing_packages <- function(paths) {
 #' Install missing packages referenced in R files
 #'
 #' @param paths Character vector of file or directory paths to scan.
+#' @param packages_missing_ok Character vector of package names that may be
+#'   missing. `do_install_missing_packages()` does not install them.
 #' @return Invisible character vector of packages that were installed.
 #' @keywords internal
-do_install_missing_packages <- function(paths) {
-  missing <- find_missing_packages(paths)
+do_install_missing_packages <- function(
+  paths,
+  packages_missing_ok = character()
+) {
+  missing <- find_missing_packages(paths, packages_missing_ok)
 
   if (length(missing) == 0) {
     message("All packages already installed.")
@@ -85,11 +115,19 @@ do_install_missing_packages <- function(paths) {
   }
 
   message("Installing missing packages: ", paste(missing, collapse = ", "))
-  if (requireNamespace("pak", quietly = TRUE)) {
-    pak::pak(missing)
-  } else {
-    utils::install.packages(missing)
-  }
+  install_packages(missing)
 
   return(invisible(missing))
+}
+
+#' Install packages with pak, or with install.packages() if pak is missing
+#'
+#' @param pkgs Character vector of package names.
+#' @noRd
+install_packages <- function(pkgs) {
+  if (requireNamespace("pak", quietly = TRUE)) {
+    pak::pak(pkgs)
+  } else {
+    utils::install.packages(pkgs)
+  }
 }

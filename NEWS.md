@@ -1,3 +1,7 @@
+# Version 2026.12.01
+
+- `initialize_project()` has the new argument `packages_missing_ok`, a character vector of package names that may be missing on this computer. The missing-package check ignores them, and `install_missing_packages = TRUE` does not install them. Use it when only the computer with the real data has a package, for example `qs`.
+
 # Version 2026.11.19
 
 - `sort_for_sourcing()` is new and exported. It sorts file paths into the order in which `initialize_project()` sources them, and `initialize_project()` calls it. The sourcing order does not change.

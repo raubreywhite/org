@@ -4,10 +4,13 @@
 \alias{find_missing_packages}
 \title{Find missing packages referenced in R files}
 \usage{
-find_missing_packages(paths)
+find_missing_packages(paths, packages_missing_ok = character())
 }
 \arguments{
 \item{paths}{Character vector of file or directory paths to scan.}
+
+\item{packages_missing_ok}{Character vector of package names that may be
+missing. \code{find_missing_packages()} does not return them.}
 }
 \value{
 Character vector of missing package names.

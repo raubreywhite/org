@@ -468,6 +468,11 @@ source_to_environment <- function(
 #'   `library()`, `require()`, and `pkg::` usage. It then installs any missing
 #'   package with `pak` before it sources the code. If `pak` is not available,
 #'   it falls back to `install.packages()`. Default is `FALSE`.
+#' @param packages_missing_ok Character vector of package names that may be
+#'   missing on this computer. The missing-package check ignores them, and
+#'   `install_missing_packages = TRUE` does not install them. Use it when the
+#'   code needs a package that only the computer with the real data has, for
+#'   example `"qs"`. Default is `character()`, which ignores no package.
 #' @param source_folders_absolute If `TRUE`, `initialize_project()` treats
 #'   `folders_to_be_sourced` as absolute paths. If `FALSE`, the paths are
 #'   relative to `home`.
@@ -490,7 +495,8 @@ source_to_environment <- function(
 #' 3. Handles path encoding for cross-platform compatibility.
 #' 4. Stops if any file holds more code lines than `max_loc_per_file`.
 #' 5. Stops if a package the code needs is missing, or installs it when
-#'    `install_missing_packages` is `TRUE`.
+#'    `install_missing_packages` is `TRUE`. It ignores each package in
+#'    `packages_missing_ok`.
 #' 6. Sources all .R files from the specified directories, in the order that
 #'    the section "Sourcing order" gives.
 #' 7. Maintains a mirror of settings in `org::project`.
@@ -559,11 +565,13 @@ initialize_project <- function(
   encode_from = "UTF-8",
   encode_to = "latin1",
   results_subfolder = NULL,
+  packages_missing_ok = character(),
   ...
 ) {
   stopifnot(!is.null(home))
   # Before any folder is created, so an invalid value changes nothing on disk.
   check_results_subfolder(results_subfolder, results)
+  check_packages_missing_ok(packages_missing_ok)
 
   if (!identical(env, .GlobalEnv)) {
     message(
@@ -595,9 +603,9 @@ initialize_project <- function(
   check_max_loc_per_file(source_folders, max_loc_per_file)
 
   if (install_missing_packages) {
-    do_install_missing_packages(source_folders)
+    do_install_missing_packages(source_folders, packages_missing_ok)
   } else {
-    check_missing_packages(source_folders)
+    check_missing_packages(source_folders, packages_missing_ok)
   }
 
   source_to_environment(

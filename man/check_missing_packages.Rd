@@ -4,10 +4,13 @@
 \alias{check_missing_packages}
 \title{Error if packages are missing}
 \usage{
-check_missing_packages(paths)
+check_missing_packages(paths, packages_missing_ok = character())
 }
 \arguments{
 \item{paths}{Character vector of file or directory paths to scan.}
+
+\item{packages_missing_ok}{Character vector of package names that may be
+missing.}
 }
 \description{
 Error if packages are missing

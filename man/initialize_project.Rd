@@ -15,6 +15,7 @@ initialize_project(
   encode_from = "UTF-8",
   encode_to = "latin1",
   results_subfolder = NULL,
+  packages_missing_ok = character(),
   ...
 )
 }
@@ -64,6 +65,12 @@ date. The path MUST NOT be absolute and MUST NOT contain \code{..}, and
 \code{results} MUST also be given. The default, \code{NULL}, gives the folder with
 today's date.}
 
+\item{packages_missing_ok}{Character vector of package names that may be
+missing on this computer. The missing-package check ignores them, and
+\code{install_missing_packages = TRUE} does not install them. Use it when the
+code needs a package that only the computer with the real data has, for
+example \code{"qs"}. Default is \code{character()}, which ignores no package.}
+
 \item{...}{Additional named arguments for other project folders (e.g., data,
 raw, etc.).}
 }
@@ -94,7 +101,8 @@ folder of the current run.
 \item Handles path encoding for cross-platform compatibility.
 \item Stops if any file holds more code lines than \code{max_loc_per_file}.
 \item Stops if a package the code needs is missing, or installs it when
-\code{install_missing_packages} is \code{TRUE}.
+\code{install_missing_packages} is \code{TRUE}. It ignores each package in
+\code{packages_missing_ok}.
 \item Sources all .R files from the specified directories, in the order that
 the section "Sourcing order" gives.
 \item Maintains a mirror of settings in \code{org::project}.

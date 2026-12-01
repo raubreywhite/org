@@ -4,10 +4,13 @@
 \alias{do_install_missing_packages}
 \title{Install missing packages referenced in R files}
 \usage{
-do_install_missing_packages(paths)
+do_install_missing_packages(paths, packages_missing_ok = character())
 }
 \arguments{
 \item{paths}{Character vector of file or directory paths to scan.}
+
+\item{packages_missing_ok}{Character vector of package names that may be
+missing. \code{do_install_missing_packages()} does not install them.}
 }
 \value{
 Invisible character vector of packages that were installed.
