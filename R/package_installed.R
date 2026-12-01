@@ -126,8 +126,8 @@ do_install_missing_packages <- function(
 #' @noRd
 install_packages <- function(pkgs) {
   if (requireNamespace("pak", quietly = TRUE)) {
-    pak::pak(pkgs)
+    return(pak::pak(pkgs))
   } else {
-    utils::install.packages(pkgs)
+    return(utils::install.packages(pkgs))
   }
 }
