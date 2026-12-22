@@ -197,15 +197,15 @@ proj <- org::initialize_project(
   raw = file.path(tempdir(), "org_init_example", "raw")
 )
 #> You are NOT sourcing into .GlobalEnv. All functions will be sourced into an environment that is returned from this function.
-#> Sourcing all code inside /tmp/RtmpuETRAK/org_init_example/analysis3/R into 
+#> Sourcing all code inside /tmp/Rtmpcnwgbw/org_init_example/analysis3/R into 
 
 # Folder locations, both on the returned environment and on org::project
 proj$results_today # Today's results folder
-#> [1] "/tmp/RtmpuETRAK/org_init_example/results/2026-12-01/"
+#> [1] "/tmp/Rtmpcnwgbw/org_init_example/results/2026-12-22/"
 proj$raw # Raw data folder
-#> [1] "/tmp/RtmpuETRAK/org_init_example/raw/"
+#> [1] "/tmp/Rtmpcnwgbw/org_init_example/raw/"
 org::project$results_today
-#> [1] "/tmp/RtmpuETRAK/org_init_example/results/2026-12-01/"
+#> [1] "/tmp/Rtmpcnwgbw/org_init_example/results/2026-12-22/"
 
 # Everything in home/R/ has been sourced into `env`
 proj$env$greet()
@@ -218,9 +218,9 @@ proj <- org::initialize_project(
   results_subfolder = "v01"
 )
 #> You are NOT sourcing into .GlobalEnv. All functions will be sourced into an environment that is returned from this function.
-#> Sourcing all code inside /tmp/RtmpuETRAK/org_init_example/analysis3/R into 
+#> Sourcing all code inside /tmp/Rtmpcnwgbw/org_init_example/analysis3/R into 
 proj$results_today
-#> [1] "/tmp/RtmpuETRAK/org_init_example/results/v01/"
+#> [1] "/tmp/Rtmpcnwgbw/org_init_example/results/v01/"
 
 unlink(file.path(tempdir(), "org_init_example"), recursive = TRUE)
 ```
