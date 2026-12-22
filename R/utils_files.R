@@ -36,8 +36,9 @@ create_dir <- function(folder) {
 #' Construct file path from components
 #'
 #' Joins path components with forward slashes, so the path format is the same
-#' across operating systems. Handles multiple components and removes any double
-#' slashes that might occur.
+#' across operating systems. Handles multiple components and replaces each run of
+#' slashes with one slash. Slashes at the start of a path stay, for example `//`
+#' of a network path.
 #'
 #' @param ... Character vectors to join with "/" as the separator. `path()`
 #'   recycles them against each other, the same way [base::file.path()] does, so
@@ -51,8 +52,8 @@ create_dir <- function(folder) {
 #' # Components are recycled, so one call builds several paths
 #' org::path("home", c("a.csv", "b.csv"))
 #' @family file utilities
-#' @seealso `vignette("org")`, whose "Path construction and cross-platform
-#'   compatibility" section shows how this function is used in an analysis.
+#' @seealso `vignette("org")`, whose "Construct paths" section shows how
+#'   this function is used in an analysis.
 #' @export
 path <- function(...) {
   dots <- list(...)
@@ -71,7 +72,7 @@ path <- function(...) {
     retval <- do.call(paste, c(dots, list(sep = "/")))
   }
 
-  retval <- gsub("([^/])//", "\\1/", retval)
+  retval <- gsub("([^/])/{2,}", "\\1/", retval)
   return(retval)
 }
 
@@ -122,19 +123,23 @@ ls_files_int_vectorized <- Vectorize(
 #' - Removes system-specific directories (e.g., @eaDir).
 #' - Returns full paths.
 #' @examples
-#' \donttest{
-#' # List all files in current directory
-#' org::ls_files()
+#' home <- file.path(tempdir(), "org_ls_files_example")
+#' dir.create(file.path(home, "R"), recursive = TRUE)
+#' file.create(file.path(home, c("Run.R", "notes.txt", "R/table_1.R")))
+#'
+#' # List all files and folders in one folder
+#' basename(org::ls_files(home))
 #'
 #' # List only R files
-#' org::ls_files(regexp = "\\.R$")
+#' basename(org::ls_files(home, regexp = "\\.R$"))
 #'
-#' # List files in multiple directories
-#' org::ls_files(c("dir1", "dir2"))
-#' }
+#' # List files in several folders
+#' org::ls_files(c(home, file.path(home, "R")), regexp = "\\.R$")
+#'
+#' unlink(home, recursive = TRUE)
 #' @family file utilities
-#' @seealso `vignette("org")`, whose "Troubleshooting" section uses this
-#'   function to check which files a project will source.
+#' @seealso `vignette("org")`, whose "When a function is missing" section uses
+#'   this function to check which files a project will source.
 #' @export
 ls_files <- function(
   path = ".",
@@ -207,8 +212,7 @@ cat_to_filepath_function_factory <- function(filepath) {
 #'
 #' unlink(to, recursive = TRUE)
 #' @family file utilities
-#' @seealso `vignette("org")`, whose "Function reference" section lists this
-#'   alongside the other file operations.
+#' @seealso `vignette("org")` for the layout of a project.
 #' @export
 move_directory <- function(from, to, overwrite_to = FALSE) {
   stopifnot(length(from) == 1)

@@ -51,8 +51,7 @@ list.files(to) # "b.txt"
 unlink(to, recursive = TRUE)
 }
 \seealso{
-\code{vignette("org")}, whose "Function reference" section lists this
-alongside the other file operations.
+\code{vignette("org")} for the layout of a project.
 
 Other file utilities:
 \code{\link[=loc_per_file]{loc_per_file()}},

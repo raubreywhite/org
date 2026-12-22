@@ -11,6 +11,15 @@ test_that("path joins scalar components", {
   )
 })
 
+test_that("path replaces each run of slashes with one slash", {
+  # Before 2026.12.23 only the first two slashes of a run became one, so this
+  # returned "folder////file.txt".
+  testthat::expect_equal(org::path("folder//", "//file.txt"), "folder/file.txt")
+  testthat::expect_equal(org::path("a///b"), "a/b")
+  # The slashes at the start of a network path stay.
+  testthat::expect_equal(org::path("//server/share/", "f"), "//server/share/f")
+})
+
 test_that("path returns a single component unchanged", {
   testthat::expect_equal(org::path("home/user"), "home/user")
   testthat::expect_equal(org::path(c("a", "b")), c("a", "b"))

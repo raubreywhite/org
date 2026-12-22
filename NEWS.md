@@ -1,3 +1,8 @@
+# Version 2026.12.23
+
+- Bug fix: `path()` replaces a run of three or more slashes with one slash. `path("folder//", "//file.txt")` returned `folder////file.txt`, and now returns `folder/file.txt`.
+- The introduction vignette is new. It builds and runs a small project, so its code is tested.
+
 # Version 2026.12.22
 
 - No change in the results of `initialize_project()`, `set_results()` or `move_directory()`: four functions changed so that the lint gate passes without exemptions.

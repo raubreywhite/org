@@ -31,8 +31,7 @@ convert_newline_linux_to_windows <- function(txt) {
 #'
 #' unlink(f)
 #' @family file utilities
-#' @seealso `vignette("org")`, whose "Example project structure" section uses
-#'   this function to keep a change log beside the results.
+#' @seealso `vignette("org")` for the layout of a project.
 #' @export
 write_text <- function(
   txt,

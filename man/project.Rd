@@ -35,7 +35,7 @@ org::project$data_raw
 unlink(home, recursive = TRUE)
 }
 \seealso{
-\code{vignette("org")}, whose "Project structure" section describes the
+\code{vignette("org")}, whose "Project folders" section describes the
 standard folders and the additional-folder convention. \code{org} stores
 folders passed through \code{...} here under their own names. This help page
 does not describe them individually.

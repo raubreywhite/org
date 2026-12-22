@@ -17,14 +17,19 @@ Each component has specific requirements and best practices that `org` helps enf
 - Handle file paths consistently across operating systems.
 - Manage results with date-based organization.
 - Source code from specified directories.
-- Create and manage Quarto documents.
 - Handle file operations safely.
 
-## Installation from CRAN
+## Installation
 
 ```r
+# Release version, from CRAN
 install.packages("org")
+
+# Development version, from GitHub
+pak::pak("raubreywhite/org")
 ```
+
+This page describes the development version. The [changelog](https://www.rwhite.no/org/news/index.html) shows what is newer than your version.
 
 ## Getting started
 
@@ -47,7 +52,7 @@ org::project$results_today  # Today's results folder
 org::project$data_raw      # Raw data folder
 ```
 
-Give `results_subfolder = "v01"` to `initialize_project()` to make `<results>/v01/` the `results_today` folder, instead of a folder with today's date.
+Give `results_subfolder = "v01"` to `initialize_project()` to make `<results>/v01/` the `results_today` folder, instead of a folder with today's date. This argument needs version 2026.11.16 or later.
 
 ## Contributing
 

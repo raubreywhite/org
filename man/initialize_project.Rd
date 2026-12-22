@@ -96,8 +96,9 @@ you specify.
 \item Creates necessary directories if they do not exist.
 \item Sets up date-based results organization, or the named folder that
 \code{results_subfolder} gives. It deletes each empty folder in \code{results}
-whose name holds a \code{YYYY-MM-DD} date. It keeps today's folder and the
-folder of the current run.
+whose name holds a \code{YYYY-MM-DD} date. A folder that holds only hidden
+files counts as empty. It keeps today's folder and the folder of the
+current run.
 \item Handles path encoding for cross-platform compatibility.
 \item Stops if any file holds more code lines than \code{max_loc_per_file}.
 \item Stops if a package the code needs is missing, or installs it when
@@ -164,9 +165,9 @@ proj$results_today
 unlink(file.path(tempdir(), "org_init_example"), recursive = TRUE)
 }
 \seealso{
-\code{vignette("org")} for the recommended project layout. Its "Team
-collaboration" section shows how to give one folder several possible
-paths.
+\code{vignette("org")} for the recommended project layout. Its "Work
+on several computers" section shows how to give one folder several
+possible paths.
 
 Other project setup:
 \code{\link{project}},

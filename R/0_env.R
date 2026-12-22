@@ -24,7 +24,7 @@
 #'
 #' unlink(home, recursive = TRUE)
 #' @family project setup
-#' @seealso `vignette("org")`, whose "Project structure" section describes the
+#' @seealso `vignette("org")`, whose "Project folders" section describes the
 #'   standard folders and the additional-folder convention. `org` stores
 #'   folders passed through `...` here under their own names. This help page
 #'   does not describe them individually.

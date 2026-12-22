@@ -43,8 +43,8 @@ dir.exists(org::project$results_today)
 unlink(home, recursive = TRUE)
 }
 \seealso{
-\code{vignette("org")}, whose "Common workflows" section shows when to
-change the results folder after a project is already initialized.
+\code{vignette("org")}, whose "Change the results folder" section
+uses this function.
 
 Other project setup:
 \code{\link[=initialize_project]{initialize_project()}},

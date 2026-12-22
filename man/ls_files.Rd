@@ -30,20 +30,24 @@ pattern.
 }
 }
 \examples{
-\donttest{
-# List all files in current directory
-org::ls_files()
+home <- file.path(tempdir(), "org_ls_files_example")
+dir.create(file.path(home, "R"), recursive = TRUE)
+file.create(file.path(home, c("Run.R", "notes.txt", "R/table_1.R")))
+
+# List all files and folders in one folder
+basename(org::ls_files(home))
 
 # List only R files
-org::ls_files(regexp = "\\\\.R$")
+basename(org::ls_files(home, regexp = "\\\\.R$"))
 
-# List files in multiple directories
-org::ls_files(c("dir1", "dir2"))
-}
+# List files in several folders
+org::ls_files(c(home, file.path(home, "R")), regexp = "\\\\.R$")
+
+unlink(home, recursive = TRUE)
 }
 \seealso{
-\code{vignette("org")}, whose "Troubleshooting" section uses this
-function to check which files a project will source.
+\code{vignette("org")}, whose "When a function is missing" section uses
+this function to check which files a project will source.
 
 Other file utilities:
 \code{\link[=loc_per_file]{loc_per_file()}},

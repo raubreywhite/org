@@ -40,8 +40,7 @@ readLines(f, warn = FALSE)
 unlink(f)
 }
 \seealso{
-\code{vignette("org")}, whose "Example project structure" section uses
-this function to keep a change log beside the results.
+\code{vignette("org")} for the layout of a project.
 
 Other file utilities:
 \code{\link[=loc_per_file]{loc_per_file()}},

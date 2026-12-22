@@ -234,8 +234,8 @@ set_results_internal <- function(results, proj, results_subfolder = NULL) {
 #'
 #' unlink(home, recursive = TRUE)
 #' @family project setup
-#' @seealso `vignette("org")`, whose "Common workflows" section shows when to
-#'   change the results folder after a project is already initialized.
+#' @seealso `vignette("org")`, whose "Change the results folder" section
+#'   uses this function.
 #' @export
 set_results <- function(results, proj = org::project) {
   if (is.null(proj[["computer_id"]])) {
@@ -513,8 +513,9 @@ source_to_environment <- function(
 #' 1. Creates necessary directories if they do not exist.
 #' 2. Sets up date-based results organization, or the named folder that
 #'    `results_subfolder` gives. It deletes each empty folder in `results`
-#'    whose name holds a `YYYY-MM-DD` date. It keeps today's folder and the
-#'    folder of the current run.
+#'    whose name holds a `YYYY-MM-DD` date. A folder that holds only hidden
+#'    files counts as empty. It keeps today's folder and the folder of the
+#'    current run.
 #' 3. Handles path encoding for cross-platform compatibility.
 #' 4. Stops if any file holds more code lines than `max_loc_per_file`.
 #' 5. Stops if a package the code needs is missing, or installs it when
@@ -573,9 +574,9 @@ source_to_environment <- function(
 #'
 #' unlink(file.path(tempdir(), "org_init_example"), recursive = TRUE)
 #' @family project setup
-#' @seealso `vignette("org")` for the recommended project layout. Its "Team
-#'   collaboration" section shows how to give one folder several possible
-#'   paths.
+#' @seealso `vignette("org")` for the recommended project layout. Its "Work
+#'   on several computers" section shows how to give one folder several
+#'   possible paths.
 #' @export
 initialize_project <- function(
   env = new.env(),

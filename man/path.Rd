@@ -17,8 +17,9 @@ A character vector containing the constructed path. It is
 }
 \description{
 Joins path components with forward slashes, so the path format is the same
-across operating systems. Handles multiple components and removes any double
-slashes that might occur.
+across operating systems. Handles multiple components and replaces each run of
+slashes with one slash. Slashes at the start of a path stay, for example \verb{//}
+of a network path.
 }
 \examples{
 org::path("home", "user", "data.csv")  # Returns "home/user/data.csv"
@@ -28,8 +29,8 @@ org::path("home//user", "data.csv")    # Returns "home/user/data.csv"
 org::path("home", c("a.csv", "b.csv"))
 }
 \seealso{
-\code{vignette("org")}, whose "Path construction and cross-platform
-compatibility" section shows how this function is used in an analysis.
+\code{vignette("org")}, whose "Construct paths" section shows how
+this function is used in an analysis.
 
 Other file utilities:
 \code{\link[=loc_per_file]{loc_per_file()}},
