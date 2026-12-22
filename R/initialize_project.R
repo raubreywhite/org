@@ -110,6 +110,54 @@ results_today_name <- function(today, results_subfolder) {
   return(sub("[/\\\\]+$", "", results_subfolder))
 }
 
+#' Create every folder that a project environment names
+#'
+#' @param proj Project environment.
+#' @keywords internal
+create_project_folders <- function(proj) {
+  for (i in names(proj)) {
+    if (i == "computer_id") {
+      next
+    }
+    # proj also holds non-path entries (e.g. `env`), which is.na() cannot test
+    if (!is.character(proj[[i]])) {
+      next
+    }
+    if (!is.na(proj[[i]])) {
+      if (!dir.exists(proj[[i]])) {
+        dir.create(proj[[i]], showWarnings = FALSE, recursive = TRUE)
+      }
+    }
+  }
+  return(invisible(NULL))
+}
+
+#' Delete the empty dated folders inside the results folder
+#'
+#' @param results Results folder path.
+#' @param keep Names of folders that MUST stay, also when they are empty.
+#' @keywords internal
+delete_empty_dated_folders <- function(results, keep) {
+  for (f in list.files(results)) {
+    if (!grepl("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]", f)) {
+      next
+    }
+    # don't want to delete today's folder
+    if (f %in% keep) {
+      next
+    }
+    f2 <- file.path(results, f)
+    # dont delete files
+    if (file.exists(f2) && !dir.exists(f2)) {
+      next
+    }
+    if (length(list.files(f2)) == 0) {
+      unlink(f2, recursive = TRUE)
+    }
+  }
+  return(invisible(NULL))
+}
+
 #' Internal function to set results folder
 #'
 #' @param results Results folder path.
@@ -138,20 +186,7 @@ set_results_internal <- function(results, proj, results_subfolder = NULL) {
     proj$results_today <- path(proj$results, today_name, "/")
   }
 
-  for (i in names(proj)) {
-    if (i == "computer_id") {
-      next
-    }
-    # proj also holds non-path entries (e.g. `env`), which is.na() cannot test
-    if (!is.character(proj[[i]])) {
-      next
-    }
-    if (!is.na(proj[[i]])) {
-      if (!dir.exists(proj[[i]])) {
-        dir.create(proj[[i]], showWarnings = FALSE, recursive = TRUE)
-      }
-    }
-  }
+  create_project_folders(proj)
 
   if (!is.null(results_subfolder) && !dir.exists(proj$results_today)) {
     stop(
@@ -161,22 +196,8 @@ set_results_internal <- function(results, proj, results_subfolder = NULL) {
     )
   }
 
-  # Delete empty folders in results folder
   if (!is.null(proj$results)) {
-    for (f in list.files(proj$results)) {
-      if (grepl("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]", f)) {
-        if (f %in% keep) {
-          next
-        } # don't want to delete today's folder
-        f2 <- file.path(proj$results, f)
-        if (file.exists(f2) && !dir.exists(f2)) {
-          next
-        } # dont delete files
-        if (length(list.files(f2)) == 0) {
-          unlink(f2, recursive = TRUE)
-        }
-      }
-    }
+    delete_empty_dated_folders(proj$results, keep)
   }
   return(invisible(NULL))
 }
@@ -425,7 +446,9 @@ source_to_environment <- function(
     # fileSources <- file.path(folder, list.files(folder, pattern = "*.[rR]$"))
     file_sources <- sort_for_sourcing(ls_files(folder, regexp = "\\.[rR]$"))
 
-    sapply(file_sources, source, env)
+    for (f in file_sources) {
+      source(f, env)
+    }
   }
   return(invisible(NULL))
 }

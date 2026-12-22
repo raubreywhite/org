@@ -98,6 +98,18 @@ loc_one_file <- function(path) {
   return(as.integer(sum(!blank & !comment_only)))
 }
 
+#' Is this one whole number that is zero or more, or Inf?
+#'
+#' @param x The value to test.
+#' @return `TRUE` or `FALSE`.
+#' @keywords internal
+is_loc_limit <- function(x) {
+  if (length(x) != 1 || !is.numeric(x) || is.na(x)) {
+    return(FALSE)
+  }
+  return(x >= 0 && (is.infinite(x) || x == round(x)))
+}
+
 #' Error if any file holds more code lines than the limit
 #'
 #' @param paths Character vector of folder paths to check.
@@ -107,13 +119,7 @@ check_max_loc_per_file <- function(paths, max_loc) {
   if (is.null(max_loc) || identical(max_loc, Inf)) {
     return(invisible(NULL))
   }
-  if (
-    length(max_loc) != 1 ||
-      !is.numeric(max_loc) ||
-      is.na(max_loc) ||
-      max_loc < 0 ||
-      (is.finite(max_loc) && max_loc != round(max_loc))
-  ) {
+  if (!is_loc_limit(max_loc)) {
     stop(
       "max_loc_per_file must be one whole number that is zero or more, or Inf.",
       call. = FALSE

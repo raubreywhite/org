@@ -213,7 +213,8 @@ cat_to_filepath_function_factory <- function(filepath) {
 move_directory <- function(from, to, overwrite_to = FALSE) {
   stopifnot(length(from) == 1)
   stopifnot(length(to) == 1)
-  if (file.exists(to) & !overwrite_to) {
+  stopifnot(length(overwrite_to) == 1)
+  if (!overwrite_to && file.exists(to)) {
     stop(to, " already exists.", call. = FALSE)
   }
   if (!dir.exists(from)) {

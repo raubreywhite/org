@@ -1,3 +1,8 @@
+# Version 2026.12.22
+
+- No change in the results of `initialize_project()`, `set_results()` or `move_directory()`: four functions changed so that the lint gate passes without exemptions.
+- `move_directory()` now stops with a clear error when `overwrite_to` does not have length 1.
+
 # Version 2026.12.01
 
 - `initialize_project()` has the new argument `packages_missing_ok`, a character vector of package names that may be missing on this computer. The missing-package check ignores them, and `install_missing_packages = TRUE` does not install them. Use it when only the computer with the real data has a package, for example `qs`.
