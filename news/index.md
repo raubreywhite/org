@@ -1,5 +1,18 @@
 # Changelog
 
+## Version 2026.12.22
+
+- No change in the results of
+  [`initialize_project()`](https://www.rwhite.no/org/reference/initialize_project.md),
+  [`set_results()`](https://www.rwhite.no/org/reference/set_results.md)
+  or
+  [`move_directory()`](https://www.rwhite.no/org/reference/move_directory.md):
+  four functions changed so that the lint gate passes without
+  exemptions.
+- [`move_directory()`](https://www.rwhite.no/org/reference/move_directory.md)
+  now stops with a clear error when `overwrite_to` does not have length
+  1.
+
 ## Version 2026.12.01
 
 - [`initialize_project()`](https://www.rwhite.no/org/reference/initialize_project.md)
