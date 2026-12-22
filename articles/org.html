@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">org</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.23</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,555 +79,224 @@
 
     
     
-<div class="section level2">
-<h2 id="why-org">Why org?<a class="anchor" aria-label="anchor" href="#why-org"></a>
-</h2>
-<p>Research projects and data analyses can be hard to manage. These
-problems are common:</p>
+<p>An analysis has three parts, and each part has its own needs:</p>
 <ul>
 <li>
-<strong>Inconsistent project structures</strong> across different
-analyses.</li>
+<strong>Code</strong> is under version control. It is often
+public.</li>
 <li>
-<strong>Mixed requirements</strong> for code (version control),
-results (sharing), and data (security).</li>
+<strong>Results</strong> are shared with collaborators, and the
+older results stay available.</li>
 <li>
-<strong>Collaboration difficulties</strong> when team members use
-different folder structures.</li>
-<li>
-<strong>Version tracking</strong> for research submissions and
-revisions.</li>
-<li>
-<strong>Cross-platform compatibility</strong> issues with file
-paths.</li>
+<strong>Data</strong> can be sensitive. It stays apart from the code
+and the results.</li>
 </ul>
-<p>The <code>org</code> package solves these problems. It provides a
-standardized framework that organizes R projects. The framework gives
-you a clear separation of concerns, and a consistent structure across
-all your analyses.</p>
-</div>
+<p><code>org</code> keeps the three parts in separate folders. One call,
+<code><a href="../reference/initialize_project.html">org::initialize_project()</a></code>, finds or creates the folders and
+sources your functions. The rest of the analysis reads every path from
+<code><a href="../reference/project.html">org::project</a></code>.</p>
 <div class="section level2">
-<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+<h2 id="a-first-project">A first project<a class="anchor" aria-label="anchor" href="#a-first-project"></a>
 </h2>
+<p>This section builds a small project and runs it. All the code on this
+page runs when the page is built, unless the text says otherwise.</p>
+<p>A project has one run script, <code>Run.R</code>, and a folder
+<code>R/</code> that holds the functions. This project has two
+functions:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Install from CRAN</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"org"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"analysis/R"</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"data"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Or install development version from GitHub</span></span>
-<span><span class="co"># devtools::install_github("csids/org")</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
-</h2>
-<p>The code below starts your first <code>org</code> project.</p>
+<span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span></span>
+<span>  <span class="st">"id,age</span></span>
+<span><span class="st">1,34</span></span>
+<span><span class="st">2,51</span></span>
+<span><span class="st">3,47"</span>,</span>
+<span>  <span class="st">"data/people.csv"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span></span>
+<span>  <span class="st">"clean_data &lt;- function() {</span></span>
+<span><span class="st">  return(read.csv(org::path(org::project$data_raw, 'people.csv')))</span></span>
+<span><span class="st">}"</span>,</span>
+<span>  <span class="st">"analysis/R/clean_data.R"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span></span>
+<span>  <span class="st">"table_1 &lt;- function(d) {</span></span>
+<span><span class="st">  tab &lt;- data.frame(n = nrow(d), mean_age = mean(d$age))</span></span>
+<span><span class="st">  write.csv(</span></span>
+<span><span class="st">    tab,</span></span>
+<span><span class="st">    org::path(org::project$results_today, 'table_1.csv'),</span></span>
+<span><span class="st">    row.names = FALSE</span></span>
+<span><span class="st">  )</span></span>
+<span><span class="st">  return(tab)</span></span>
+<span><span class="st">}"</span>,</span>
+<span>  <span class="st">"analysis/R/table_1.R"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><code>Run.R</code> starts with
+<code><a href="../reference/initialize_project.html">org::initialize_project()</a></code>:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.rwhite.no/org/">org</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># 1. Initialize your project structure</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/initialize_project.html">initialize_project</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">proj</span> <span class="op">&lt;-</span> <span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/initialize_project.html">initialize_project</a></span><span class="op">(</span></span>
 <span>  env <span class="op">=</span> <span class="va">.GlobalEnv</span>,</span>
-<span>  home <span class="op">=</span> <span class="st">"my_analysis"</span>,</span>
-<span>  results <span class="op">=</span> <span class="st">"my_results"</span></span>
+<span>  home <span class="op">=</span> <span class="st">"analysis"</span>,</span>
+<span>  results <span class="op">=</span> <span class="st">"results"</span>,</span>
+<span>  data_raw <span class="op">=</span> <span class="st">"data"</span></span>
 <span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># 2. Access project paths</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">home</span>          <span class="co"># Your code location</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">results_today</span> <span class="co"># Today's results folder</span></span>
-<span></span>
-<span><span class="co"># 3. Use org functions in your analysis</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/path.html">path</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"file.csv"</span><span class="op">)</span>  <span class="co"># Cross-platform paths</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/ls_files.html">ls_files</a></span><span class="op">(</span><span class="st">"R"</span><span class="op">)</span>             <span class="co"># List R files</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="concept">Concept<a class="anchor" aria-label="anchor" href="#concept"></a>
-</h2>
-<p>The concept behind <code>org</code> is straightforward. Most analyses
-have three main sections:</p>
+<span><span class="co">#&gt; Sourcing all code inside analysis/R into R_GlobalEnv</span></span></code></pre></div>
 <ul>
 <li>
-<strong>Code</strong>: Analysis scripts and functions.</li>
+<code>home</code> is the folder that holds <code>Run.R</code> and
+<code>R/</code>.</li>
 <li>
-<strong>Results</strong>: Output files and figures.</li>
+<code>results</code> is the folder for the output. <code>org</code>
+creates a folder with today’s date inside it.</li>
 <li>
-<strong>Data</strong>: Input data files.</li>
+<code>data_raw</code> is a name that you choose. Each extra argument
+becomes a folder in <code><a href="../reference/project.html">org::project</a></code>.</li>
+<li>
+<code>env = .GlobalEnv</code> makes your functions available in the
+session. Use another environment only when you need to keep them
+apart.</li>
 </ul>
-<p>Each section has unique requirements:</p>
-<div class="section level3">
-<h3 id="code-requirements">Code requirements<a class="anchor" aria-label="anchor" href="#code-requirements"></a>
-</h3>
-<ul>
-<li>Code MUST be version controlled.</li>
-<li>Code SHOULD be publicly accessible.</li>
-<li>Code needs a single analysis pipeline that documents all steps.</li>
-<li>Code SHOULD be organized into modular functions.</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="results-requirements">Results requirements<a class="anchor" aria-label="anchor" href="#results-requirements"></a>
-</h3>
-<ul>
-<li>Results MUST be immediately shareable with collaborators.</li>
-<li>Results SHOULD maintain a history of changes over time.</li>
-<li>Results SHOULD be organized by date for tracking.</li>
-<li>Results SHOULD be stored in a shared location (e.g., Dropbox).</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="data-requirements">Data requirements<a class="anchor" aria-label="anchor" href="#data-requirements"></a>
-</h3>
-<ul>
-<li>Data SHOULD be encrypted if sensitive.</li>
-<li>Data SHOULD NOT be stored in the cloud if sensitive.</li>
-<li>Data SHOULD be organized by project or analysis.</li>
-<li>Data SHOULD maintain clear separation from code and results.</li>
-</ul>
-</div>
-</div>
-<div class="section level2">
-<h2 id="project-structure">Project structure<a class="anchor" aria-label="anchor" href="#project-structure"></a>
-</h2>
-<div class="section level3">
-<h3 id="core-components">Core components<a class="anchor" aria-label="anchor" href="#core-components"></a>
-</h3>
-<div class="section level4">
-<h4 id="orginitialize_project">1. <code>org::initialize_project</code><a class="anchor" aria-label="anchor" href="#orginitialize_project"></a>
-</h4>
-<p><code><a href="../reference/initialize_project.html">initialize_project()</a></code> is the main function that sets up
-your project structure. It takes two or more arguments. It saves folder
-locations in <code><a href="../reference/project.html">org::project</a></code> for use throughout your
-analysis:</p>
-<ul>
-<li>
-<code>home</code>: Location of <code>Run.R</code> and the
-<code>R/</code> folder (accessible via
-<code>org::project$home</code>).</li>
-<li>
-<code>results</code>: Results folder that creates date-based
-subfolders (accessible via
-<code>org::project$results_today</code>).</li>
-<li>
-<code>results_subfolder</code>: A relative path inside
-<code>results</code>, for example <code>"v01"</code>, that
-<code><a href="../reference/initialize_project.html">initialize_project()</a></code> uses for
-<code>org::project$results_today</code> instead of a dated folder.</li>
-<li>
-<code>...</code>: Additional folders as needed (e.g.,
-<code>data_raw</code>, <code>data_clean</code>).</li>
-<li>
-<code>max_loc_per_file</code>: The largest number of code lines one
-.R file may hold. <code><a href="../reference/initialize_project.html">initialize_project()</a></code> stops with an error
-naming every file above the limit, before it sources any of them. The
-default is <code>Inf</code>, which checks nothing.</li>
-</ul>
-<p>A code line is a physical line that is neither blank nor entirely a
-comment. The R parser identifies the comments, so a <code>#</code>
-inside a string does not hide a line. <code><a href="../reference/loc_per_file.html">org::loc_per_file()</a></code>
-applies the same count on its own, if you want to see the numbers
-without setting a limit.</p>
-</div>
-<div class="section level4">
-<h4 id="run-r">2. <code>Run.R</code><a class="anchor" aria-label="anchor" href="#run-r"></a>
-</h4>
-<p><code>Run.R</code> is your main analysis script. It orchestrates the
-entire workflow:</p>
-<ul>
-<li>Data cleaning.</li>
-<li>Analysis.</li>
-<li>Result generation.</li>
-</ul>
-<p>All code sections SHOULD be in functions in the <code>R/</code>
-folder. You SHOULD NOT have multiple main files. Multiple main files
-create confusion when you return to your code later. You MAY have
-versioned files (e.g., <code>Run_v01.R</code>, <code>Run_v02.R</code>).
-A later version supersedes an earlier one.</p>
-</div>
-<div class="section level4">
-<h4 id="r-directory">3. <code>R/</code> directory<a class="anchor" aria-label="anchor" href="#r-directory"></a>
-</h4>
-<p>All analysis functions SHOULD be defined in
-<code>org::project$home/R</code>. <code><a href="../reference/initialize_project.html">initialize_project()</a></code>
-automatically sources every R script in
-<code>org::project$home/R</code>.</p>
-</div>
-</div>
-<div class="section level3">
-<h3 id="example-project-structure">Example project structure<a class="anchor" aria-label="anchor" href="#example-project-structure"></a>
-</h3>
-<p>The code below is a complete example of a project structure.</p>
+<p>The rest of <code>Run.R</code> calls the functions:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Initialize the project</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/initialize_project.html">initialize_project</a></span><span class="op">(</span></span>
-<span>  env <span class="op">=</span> <span class="va">.GlobalEnv</span>,</span>
-<span>  home <span class="op">=</span> <span class="st">"/git/analyses/2019/analysis3/"</span>,</span>
-<span>  results <span class="op">=</span> <span class="st">"/dropbox/analyses_results/2019/analysis3/"</span>,</span>
-<span>  data_raw <span class="op">=</span> <span class="st">"/data/analyses/2019/analysis3/"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Document changes in archived results</span></span>
-<span><span class="va">txt</span> <span class="op">&lt;-</span> <span class="fu">glue</span><span class="fu">::</span><span class="fu"><a href="https://glue.tidyverse.org/reference/glue.html" class="external-link">glue</a></span><span class="op">(</span><span class="st">"</span></span>
-<span><span class="st">  2019-01-01:</span></span>
-<span><span class="st">    Included:</span></span>
-<span><span class="st">    - Table 1</span></span>
-<span><span class="st">    - Table 2</span></span>
-<span><span class="st">  </span></span>
-<span><span class="st">  2019-02-02:</span></span>
-<span><span class="st">    Changed Table 1 from mean -&gt; median</span></span>
-<span><span class="st">"</span>, .trim<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/write_text.html">write_text</a></span><span class="op">(</span></span>
-<span>  txt <span class="op">=</span> <span class="va">txt</span>,</span>
-<span>  file <span class="op">=</span> <span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/path.html" class="external-link">path</a></span><span class="op">(</span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">results</span>, <span class="st">"info.txt"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Load required packages</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Run analysis</span></span>
-<span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu">clean_data</span><span class="op">(</span><span class="op">)</span>  <span class="co"># Accesses data from org::project$data_raw</span></span>
-<span><span class="fu">table_1</span><span class="op">(</span><span class="va">d</span><span class="op">)</span>         <span class="co"># Saves to org::project$results_today</span></span>
-<span><span class="fu">figure_1</span><span class="op">(</span><span class="va">d</span><span class="op">)</span>        <span class="co"># Saves to org::project$results_today</span></span>
-<span><span class="fu">figure_2</span><span class="op">(</span><span class="va">d</span><span class="op">)</span>        <span class="co"># Saves to org::project$results_today</span></span></code></pre></div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="research-article-versioning">Research article versioning<a class="anchor" aria-label="anchor" href="#research-article-versioning"></a>
-</h2>
-<p>A research article often needs multiple versions, such as the initial
-submission and the resubmissions. <code>org</code> manages this with
-date-based versioning.</p>
-<ol style="list-style-type: decimal">
-<li>Initial submission.
-<ul>
-<li>Rename <code>Run.R</code> to
-<code>Run_YYYY_MM_DD_submission_1.R</code>.</li>
-<li>Rename <code>R/</code> to
-<code>R_YYYY_MM_DD_submission_1/</code>.</li>
-</ul>
-</li>
-<li>Resubmission.
-<ul>
-<li>Create new files with updated dates.</li>
-<li>Keep old versions for reference.</li>
-</ul>
-</li>
-</ol>
-<p>This preserves the code that produced the results for each
-submission. Every change is then deliberate and intentional.</p>
-</div>
-<div class="section level2">
-<h2 id="team-collaboration">Team collaboration<a class="anchor" aria-label="anchor" href="#team-collaboration"></a>
-</h2>
-<p>Team members often have different folder structures. You can specify
-several possible paths for one folder. <code>org</code> automatically
-selects the first path that exists:</p>
+<code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu">clean_data</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">table_1</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   n mean_age</span></span>
+<span><span class="co">#&gt; 1 3       44</span></span></code></pre></div>
+<p>The table is in the folder of today:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Team member setup - org will use the first existing path</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/initialize_project.html">initialize_project</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="st">"results"</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "2026-12-22/table_1.csv"</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="project-folders">Project folders<a class="anchor" aria-label="anchor" href="#project-folders"></a>
+</h2>
+<p><code><a href="../reference/project.html">org::project</a></code> holds every folder of the project:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">home</span></span>
+<span><span class="co">#&gt; [1] "analysis/"</span></span>
+<span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">data_raw</span></span>
+<span><span class="co">#&gt; [1] "data/"</span></span>
+<span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">results_today</span></span>
+<span><span class="co">#&gt; [1] "results/2026-12-22/"</span></span></code></pre></div>
+<p>A run on another day writes to another folder, so the older results
+stay. <code><a href="../reference/initialize_project.html">initialize_project()</a></code> deletes a folder with a date in
+its name only when it is empty. A hidden file, for example
+<code>.DS_Store</code>, does not count, and is deleted with the
+folder.</p>
+<div class="section level3">
+<h3 id="name-the-results-folder">Name the results folder<a class="anchor" aria-label="anchor" href="#name-the-results-folder"></a>
+</h3>
+<p>Give <code>results_subfolder</code> to use a name instead of the
+date. Use it for the versions of an analysis:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">proj</span> <span class="op">&lt;-</span> <span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/initialize_project.html">initialize_project</a></span><span class="op">(</span></span>
+<span>  env <span class="op">=</span> <span class="va">.GlobalEnv</span>,</span>
+<span>  home <span class="op">=</span> <span class="st">"analysis"</span>,</span>
+<span>  results <span class="op">=</span> <span class="st">"results"</span>,</span>
+<span>  results_subfolder <span class="op">=</span> <span class="st">"v01"</span>,</span>
+<span>  data_raw <span class="op">=</span> <span class="st">"data"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; Sourcing all code inside analysis/R into R_GlobalEnv</span></span>
+<span></span>
+<span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">results_today</span></span>
+<span><span class="co">#&gt; [1] "results/v01/"</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="change-the-results-folder">Change the results folder<a class="anchor" aria-label="anchor" href="#change-the-results-folder"></a>
+</h3>
+<p><code><a href="../reference/set_results.html">org::set_results()</a></code> changes the results folder of a
+project that is already initialized:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/set_results.html">set_results</a></span><span class="op">(</span><span class="st">"results_sensitivity"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">results_today</span></span>
+<span><span class="co">#&gt; [1] "results_sensitivity/2026-12-22/"</span></span></code></pre></div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="work-on-several-computers">Work on several computers<a class="anchor" aria-label="anchor" href="#work-on-several-computers"></a>
+</h2>
+<p>Each argument for a folder takes several paths, and <code>org</code>
+uses the first path that exists. The same <code>Run.R</code> then works
+for every person on the project. This code does not run here, because it
+needs the folders of three computers:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/initialize_project.html">initialize_project</a></span><span class="op">(</span></span>
 <span>  env <span class="op">=</span> <span class="va">.GlobalEnv</span>,</span>
 <span>  home <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"/Users/teammate1/projects/analysis3/"</span>,  <span class="co"># Mac user</span></span>
-<span>    <span class="st">"/home/teammate2/analysis3/"</span>,            <span class="co"># Linux user  </span></span>
-<span>    <span class="st">"C:/Users/teammate3/analysis3/"</span>          <span class="co"># Windows user</span></span>
+<span>    <span class="st">"/Users/teammate1/analysis3/"</span>,</span>
+<span>    <span class="st">"/home/teammate2/analysis3/"</span>,</span>
+<span>    <span class="st">"C:/Users/teammate3/analysis3/"</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  results <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"/Users/teammate1/Dropbox/results/"</span>,</span>
-<span>    <span class="st">"/home/teammate2/dropbox/results/"</span>, </span>
-<span>    <span class="st">"C:/Users/teammate3/Dropbox/results/"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  data_raw <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"/Users/teammate1/data/analysis3/"</span>,</span>
-<span>    <span class="st">"/home/teammate2/data/analysis3/"</span>,</span>
-<span>    <span class="st">"C:/shared_drive/data/analysis3/"</span></span>
+<span>    <span class="st">"/Users/teammate1/Dropbox/analysis3/"</span>,</span>
+<span>    <span class="st">"/home/teammate2/dropbox/analysis3/"</span>,</span>
+<span>    <span class="st">"C:/Users/teammate3/Dropbox/analysis3/"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>The same initialization code then works across different team
-members’ machines, with no changes.</p>
 </div>
 <div class="section level2">
-<h2 id="best-practices">Best practices<a class="anchor" aria-label="anchor" href="#best-practices"></a>
+<h2 id="construct-paths">Construct paths<a class="anchor" aria-label="anchor" href="#construct-paths"></a>
 </h2>
-<div class="section level3">
-<h3 id="recommended-structure">Recommended structure<a class="anchor" aria-label="anchor" href="#recommended-structure"></a>
-</h3>
-<p>Store your project components in appropriate locations.</p>
-<pre><code># Code (GitHub)
-git/
-└── analyses/
-    ├── 2018/
-    │   ├── analysis_1/          # org::project$home
-    │   │   ├── Run.R
-    │   │   └── R/
-    │   │       ├── clean_data.R
-    │   │       ├── descriptives.R
-    │   │       ├── analysis.R
-    │   │       └── figure_1.R
-    │   └── analysis_2/
-    └── 2019/
-        └── analysis_3/
-
-# Results (Dropbox)
-dropbox/
-└── analyses_results/
-    ├── 2018/
-    │   ├── analysis_1/          # org::project$results
-    │   │   ├── 2018-03-12/     # org::project$results_today
-    │   │   │   ├── table_1.xlsx
-    │   │   │   └── figure_1.png
-    │   │   ├── 2018-03-15/
-    │   │   └── 2018-03-18/
-    │   └── analysis_2/
-    └── 2019/
-        └── analysis_3/
-
-# Data (Local)
-data/
-└── analyses/
-    ├── 2018/
-    │   ├── analysis_1/          # org::project$data_raw
-    │   │   └── data.xlsx
-    │   └── analysis_2/
-    └── 2019/
-        └── analysis_3/</code></pre>
-</div>
-<div class="section level3">
-<h3 id="alternative-structures">Alternative structures<a class="anchor" aria-label="anchor" href="#alternative-structures"></a>
-</h3>
-<div class="section level4">
-<h4 id="rmarkdown-project">RMarkdown project<a class="anchor" aria-label="anchor" href="#rmarkdown-project"></a>
-</h4>
-<p>Use this structure for a project on a shared network drive, without
-GitHub or Dropbox.</p>
-<pre><code>project_name/              # org::project$home
-├── Run.R
-├── R/
-│   ├── CleanData.R
-│   ├── Descriptives.R
-│   ├── Analysis1.R
-│   └── Graphs1.R
-├── paper/
-│   └── paper.Rmd
-├── results/              # org::project$results
-│   └── 2018-03-12/      # org::project$results_today
-│       ├── table1.xlsx
-│       └── figure1.png
-└── data_raw/            # org::project$data_raw
-    └── data.xlsx</code></pre>
-</div>
-<div class="section level4">
-<h4 id="single-folder-project">Single folder project<a class="anchor" aria-label="anchor" href="#single-folder-project"></a>
-</h4>
-<p>Use this structure for a project with limited access.</p>
-<pre><code>project_name/              # org::project$home
-├── Run.R
-├── R/
-│   ├── clean_data.R
-│   ├── descriptives.R
-│   ├── analysis.R
-│   └── figure_1.R
-├── results/              # org::project$results
-│   └── 2018-03-12/      # org::project$results_today
-│       ├── table_1.xlsx
-│       └── figure_1.png
-└── data_raw/            # org::project$data_raw
-    └── data.xlsx</code></pre>
-</div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="path-naming-conventions">Path naming conventions<a class="anchor" aria-label="anchor" href="#path-naming-conventions"></a>
-</h2>
-<p>Path components have standard names.</p>
-<table class="table">
-<thead><tr class="header">
-<th>Component</th>
-<th>Name</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>/home/richard/test.src</td>
-<td>Absolute (file)path</td>
-</tr>
-<tr class="even">
-<td>richard/test.src</td>
-<td>Relative (file)path</td>
-</tr>
-<tr class="odd">
-<td>/home/richard/</td>
-<td>Absolute (directory) path</td>
-</tr>
-<tr class="even">
-<td>./richard/</td>
-<td>Relative (directory) path</td>
-</tr>
-<tr class="odd">
-<td>richard</td>
-<td>Directory</td>
-</tr>
-<tr class="even">
-<td>test.src</td>
-<td>Filename</td>
-</tr>
-</tbody>
-</table>
-<p>A path specifies a location in a directory structure, while a
-filename only includes the file name itself. Directories only include
-directory name information.</p>
-</div>
-<div class="section level2">
-<h2 id="function-reference">Function reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
-</h2>
-<p>The <code>org</code> package provides several key functions for
-project management.</p>
-<div class="section level3">
-<h3 id="core-functions">Core functions<a class="anchor" aria-label="anchor" href="#core-functions"></a>
-</h3>
-<ul>
-<li>
-<strong><code><a href="../reference/initialize_project.html">org::initialize_project()</a></code></strong>: Set up
-project structure and source R files.</li>
-<li>
-<strong><code><a href="../reference/set_results.html">org::set_results()</a></code></strong>: Change the results
-folder after project initialization.</li>
-<li>
-<strong><code><a href="../reference/sort_for_sourcing.html">org::sort_for_sourcing()</a></code></strong>: Sort files
-into the order in which <code><a href="../reference/initialize_project.html">initialize_project()</a></code> sources
-them.</li>
-<li>
-<strong><code><a href="../reference/project.html">org::project</a></code></strong>: Environment containing
-all project folder locations.</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="file-operations">File operations<a class="anchor" aria-label="anchor" href="#file-operations"></a>
-</h3>
-<ul>
-<li>
-<strong><code><a href="../reference/path.html">org::path()</a></code></strong>: Construct cross-platform
-file paths.</li>
-<li>
-<strong><code><a href="../reference/ls_files.html">org::ls_files()</a></code></strong>: List files with
-optional pattern matching.</li>
-<li>
-<strong><code><a href="../reference/loc_per_file.html">org::loc_per_file()</a></code></strong>: Count the code
-lines in each of several R files.</li>
-<li>
-<strong><code><a href="../reference/move_directory.html">org::move_directory()</a></code></strong>: Move
-directories safely.</li>
-<li>
-<strong><code><a href="../reference/write_text.html">org::write_text()</a></code></strong>: Write text files
-with consistent formatting.</li>
-</ul>
-</div>
-</div>
-<div class="section level2">
-<h2 id="common-workflows">Common workflows<a class="anchor" aria-label="anchor" href="#common-workflows"></a>
-</h2>
-<div class="section level3">
-<h3 id="setting-up-a-new-analysis">Setting up a new analysis<a class="anchor" aria-label="anchor" href="#setting-up-a-new-analysis"></a>
-</h3>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># 1. Initialize project structure</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/initialize_project.html">initialize_project</a></span><span class="op">(</span></span>
-<span>  env <span class="op">=</span> <span class="va">.GlobalEnv</span>,</span>
-<span>  home <span class="op">=</span> <span class="st">"/path/to/your/analysis/"</span>,</span>
-<span>  results <span class="op">=</span> <span class="st">"/path/to/results/"</span>,</span>
-<span>  data_raw <span class="op">=</span> <span class="st">"/path/to/data/"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># 2. Create analysis functions in R/ folder</span></span>
-<span><span class="co"># 3. Run analysis from Run.R  </span></span>
-<span><span class="co"># 4. Results automatically saved to org::project$results_today</span></span></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="working-with-existing-projects">Working with existing projects<a class="anchor" aria-label="anchor" href="#working-with-existing-projects"></a>
-</h3>
+<p><code><a href="../reference/path.html">org::path()</a></code> joins its arguments with one <code>/</code>.
+It removes a repeated <code>/</code>, so it does not matter whether a
+folder ends with one:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Reinitialize existing project</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/initialize_project.html">initialize_project</a></span><span class="op">(</span></span>
-<span>  env <span class="op">=</span> <span class="va">.GlobalEnv</span>,</span>
-<span>  home <span class="op">=</span> <span class="st">"/existing/analysis/path/"</span>,</span>
-<span>  results <span class="op">=</span> <span class="st">"/existing/results/path/"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Update results location if needed</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/set_results.html">set_results</a></span><span class="op">(</span><span class="st">"/new/results/path/"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/path.html">path</a></span><span class="op">(</span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">data_raw</span>, <span class="st">"people.csv"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "data/people.csv"</span></span>
+<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/path.html">path</a></span><span class="op">(</span><span class="st">"folder//"</span>, <span class="st">"//file.txt"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "folder/file.txt"</span></span>
+<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/path.html">path</a></span><span class="op">(</span><span class="st">"folder"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"a.csv"</span>, <span class="st">"b.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "folder/a.csv" "folder/b.csv"</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="environment-management">Environment management<a class="anchor" aria-label="anchor" href="#environment-management"></a>
-</h3>
-<p><strong>Recommendation: you SHOULD always use
-<code>.GlobalEnv</code>.</strong> It is much easier. All your functions
-are then directly accessible, and you do not need to think about
-environment scoping.</p>
+<div class="section level2">
+<h2 id="how-the-code-is-sourced">How the code is sourced<a class="anchor" aria-label="anchor" href="#how-the-code-is-sourced"></a>
+</h2>
+<p><code><a href="../reference/initialize_project.html">initialize_project()</a></code> sources every <code>.R</code> file
+in <code>R/</code>. The order depends only on the file names, and it is
+the same on every computer. <code><a href="../reference/sort_for_sourcing.html">org::sort_for_sourcing()</a></code> gives
+that order:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Recommended approach - use .GlobalEnv</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/initialize_project.html">initialize_project</a></span><span class="op">(</span>env <span class="op">=</span> <span class="va">.GlobalEnv</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Only use custom environments in special cases (e.g., package development)</span></span>
-<span><span class="va">my_env</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/environment.html" class="external-link">new.env</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/initialize_project.html">initialize_project</a></span><span class="op">(</span>env <span class="op">=</span> <span class="va">my_env</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="path-construction-and-cross-platform-compatibility">Path construction and cross-platform compatibility<a class="anchor" aria-label="anchor" href="#path-construction-and-cross-platform-compatibility"></a>
-</h2>
-<p>The <code><a href="../reference/path.html">org::path()</a></code> function ensures your code works across
-different operating systems.</p>
+<code class="sourceCode R"><span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/sort_for_sourcing.html">sort_for_sourcing</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"plot.R"</span>, <span class="st">"01_data.R"</span>, <span class="st">"_cfg.R"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "_cfg.R"    "01_data.R" "plot.R"</span></span></code></pre></div>
+<p>Functions can call each other in any order, so the order matters only
+for code that runs when the file is sourced.</p>
+<div class="section level3">
+<h3 id="limit-the-length-of-a-file">Limit the length of a file<a class="anchor" aria-label="anchor" href="#limit-the-length-of-a-file"></a>
+</h3>
+<p><code>max_loc_per_file</code> stops the project when a file holds too
+many lines of code. A blank line or a comment does not count.
+<code><a href="../reference/loc_per_file.html">org::loc_per_file()</a></code> gives the count of each file:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Cross-platform path construction</span></span>
-<span><span class="va">data_file</span> <span class="op">&lt;-</span> <span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/path.html">path</a></span><span class="op">(</span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">data_raw</span>, <span class="st">"survey_data.csv"</span><span class="op">)</span></span>
-<span><span class="va">output_file</span> <span class="op">&lt;-</span> <span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/path.html">path</a></span><span class="op">(</span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">results_today</span>, <span class="st">"analysis_results.xlsx"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Handles multiple path components</span></span>
-<span><span class="va">nested_path</span> <span class="op">&lt;-</span> <span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/path.html">path</a></span><span class="op">(</span><span class="st">"folder1"</span>, <span class="st">"subfolder"</span>, <span class="st">"file.txt"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Removes double slashes automatically</span></span>
-<span><span class="va">clean_path</span> <span class="op">&lt;-</span> <span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/path.html">path</a></span><span class="op">(</span><span class="st">"folder//"</span>, <span class="st">"//file.txt"</span><span class="op">)</span>  <span class="co"># Returns "folder/file.txt"</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/loc_per_file.html">loc_per_file</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"analysis/R/clean_data.R"</span>, <span class="st">"analysis/R/table_1.R"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; analysis/R/clean_data.R    analysis/R/table_1.R </span></span>
+<span><span class="co">#&gt;                       3                       9</span></span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/initialize_project.html">initialize_project</a></span><span class="op">(</span></span>
+<span>  env <span class="op">=</span> <span class="va">.GlobalEnv</span>,</span>
+<span>  home <span class="op">=</span> <span class="st">"analysis"</span>,</span>
+<span>  max_loc_per_file <span class="op">=</span> <span class="fl">5</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> These files hold more than 5 code lines:</span></span>
+<span><span class="co">#&gt;   /tmp/RtmpBCLQjK/org_vignette_1cb9d7a6749/analysis/R/table_1.R (9)</span></span>
+<span><span class="co">#&gt; Split them, or raise max_loc_per_file.</span></span></code></pre></div>
+</div>
 </div>
 <div class="section level2">
-<h2 id="troubleshooting">Troubleshooting<a class="anchor" aria-label="anchor" href="#troubleshooting"></a>
+<h2 id="when-a-function-is-missing">When a function is missing<a class="anchor" aria-label="anchor" href="#when-a-function-is-missing"></a>
 </h2>
-<div class="section level3">
-<h3 id="common-issues">Common issues<a class="anchor" aria-label="anchor" href="#common-issues"></a>
-</h3>
-<div class="section level4">
-<h4 id="path-issues">Path issues<a class="anchor" aria-label="anchor" href="#path-issues"></a>
-</h4>
-<ul>
-<li>Always use <code><a href="../reference/path.html">org::path()</a></code> for cross-platform
-compatibility.</li>
-<li>Avoid hardcoded absolute paths in shared code.</li>
-<li>Check that all specified directories exist and are accessible.</li>
-<li>Make sure you have write permissions to results directories.</li>
-</ul>
-</div>
-<div class="section level4">
-<h4 id="sourcing-problems">Sourcing problems<a class="anchor" aria-label="anchor" href="#sourcing-problems"></a>
-</h4>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># If functions aren't loading from R/ folder:</span></span>
-<span><span class="co"># 1. Check that R files are in the correct directory</span></span>
-<span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/ls_files.html">ls_files</a></span><span class="op">(</span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/path.html">path</a></span><span class="op">(</span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">home</span>, <span class="st">"R"</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># 2. Verify file extensions are .R or .r</span></span>
-<span><span class="co"># 3. Check for syntax errors in R files</span></span>
-<span><span class="co"># 4. Restart R and reinitialize project if needed</span></span></code></pre></div>
-</div>
-</div>
-<div class="section level3">
-<h3 id="getting-help">Getting help<a class="anchor" aria-label="anchor" href="#getting-help"></a>
-</h3>
-<ul>
-<li>Check the package documentation:
-<code><a href="https://www.rwhite.no/org/reference">help(package = "org")</a></code>
-</li>
-<li>View function help: <code><a href="../reference/initialize_project.html">?org::initialize_project</a></code>
-</li>
-<li>Report issues at: <a href="https://github.com/raubreywhite/org/issues" class="external-link uri">https://github.com/raubreywhite/org/issues</a>
-</li>
-</ul>
-</div>
+<p><code><a href="../reference/initialize_project.html">initialize_project()</a></code> sources only the files whose names
+end in <code>.R</code> or <code>.r</code>, and only in the top level of
+<code>R/</code>. List the files that it finds:</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/basename.html" class="external-link">basename</a></span><span class="op">(</span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/ls_files.html">ls_files</a></span><span class="op">(</span><span class="st">"analysis/R"</span>, regexp <span class="op">=</span> <span class="st">"\\.[rR]$"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "clean_data.R" "table_1.R"</span></span></code></pre></div>
+<p>To source other folders too, name them in
+<code>folders_to_be_sourced</code>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

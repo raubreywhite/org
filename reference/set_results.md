@@ -38,8 +38,7 @@ Nothing. Modifies the `proj` environment to include:
 ## See also
 
 [`vignette("org")`](https://www.rwhite.no/org/articles/org.md), whose
-"Common workflows" section shows when to change the results folder after
-a project is already initialized.
+"Change the results folder" section uses this function.
 
 Other project setup:
 [`initialize_project()`](https://www.rwhite.no/org/reference/initialize_project.md),
@@ -57,14 +56,14 @@ proj <- org::initialize_project(
   results = file.path(home, "results_a")
 )
 #> You are NOT sourcing into .GlobalEnv. All functions will be sourced into an environment that is returned from this function.
-#> Sourcing all code inside /tmp/RtmpVi0nq9/org_set_results_example/R into 
+#> Sourcing all code inside /tmp/RtmpsdQtR8/org_set_results_example/R into 
 org::project$results_today
-#> [1] "/tmp/RtmpVi0nq9/org_set_results_example/results_a/2026-12-22/"
+#> [1] "/tmp/RtmpsdQtR8/org_set_results_example/results_a/2026-12-22/"
 
 # Point the project at a different results folder
 org::set_results(file.path(home, "results_b"))
 org::project$results_today
-#> [1] "/tmp/RtmpVi0nq9/org_set_results_example/results_b/2026-12-22/"
+#> [1] "/tmp/RtmpsdQtR8/org_set_results_example/results_b/2026-12-22/"
 dir.exists(org::project$results_today)
 #> [1] TRUE
 

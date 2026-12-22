@@ -38,9 +38,8 @@ No return value. Called for its side effect of writing to a file.
 
 ## See also
 
-[`vignette("org")`](https://www.rwhite.no/org/articles/org.md), whose
-"Example project structure" section uses this function to keep a change
-log beside the results.
+[`vignette("org")`](https://www.rwhite.no/org/articles/org.md) for the
+layout of a project.
 
 Other file utilities:
 [`loc_per_file()`](https://www.rwhite.no/org/reference/loc_per_file.md),

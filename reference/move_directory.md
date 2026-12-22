@@ -42,9 +42,8 @@ Nothing. Creates the destination directory and moves all contents.
 
 ## See also
 
-[`vignette("org")`](https://www.rwhite.no/org/articles/org.md), whose
-"Function reference" section lists this alongside the other file
-operations.
+[`vignette("org")`](https://www.rwhite.no/org/articles/org.md) for the
+layout of a project.
 
 Other file utilities:
 [`loc_per_file()`](https://www.rwhite.no/org/reference/loc_per_file.md),

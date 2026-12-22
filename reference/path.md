@@ -1,8 +1,9 @@
 # Construct file path from components
 
 Joins path components with forward slashes, so the path format is the
-same across operating systems. Handles multiple components and removes
-any double slashes that might occur.
+same across operating systems. Handles multiple components and replaces
+each run of slashes with one slash. Slashes at the start of a path stay,
+for example `//` of a network path.
 
 ## Usage
 
@@ -27,8 +28,8 @@ if any component has length zero.
 ## See also
 
 [`vignette("org")`](https://www.rwhite.no/org/articles/org.md), whose
-"Path construction and cross-platform compatibility" section shows how
-this function is used in an analysis.
+"Construct paths" section shows how this function is used in an
+analysis.
 
 Other file utilities:
 [`loc_per_file()`](https://www.rwhite.no/org/reference/loc_per_file.md),

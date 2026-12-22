@@ -129,8 +129,9 @@ order.
 
 2.  Sets up date-based results organization, or the named folder that
     `results_subfolder` gives. It deletes each empty folder in `results`
-    whose name holds a `YYYY-MM-DD` date. It keeps today's folder and
-    the folder of the current run.
+    whose name holds a `YYYY-MM-DD` date. A folder that holds only
+    hidden files counts as empty. It keeps today's folder and the folder
+    of the current run.
 
 3.  Handles path encoding for cross-platform compatibility.
 
@@ -175,8 +176,8 @@ with ICU gives under the `en_US.UTF-8` locale.
 ## See also
 
 [`vignette("org")`](https://www.rwhite.no/org/articles/org.md) for the
-recommended project layout. Its "Team collaboration" section shows how
-to give one folder several possible paths.
+recommended project layout. Its "Work on several computers" section
+shows how to give one folder several possible paths.
 
 Other project setup:
 [`project`](https://www.rwhite.no/org/reference/project.md),
@@ -197,15 +198,15 @@ proj <- org::initialize_project(
   raw = file.path(tempdir(), "org_init_example", "raw")
 )
 #> You are NOT sourcing into .GlobalEnv. All functions will be sourced into an environment that is returned from this function.
-#> Sourcing all code inside /tmp/RtmpVi0nq9/org_init_example/analysis3/R into 
+#> Sourcing all code inside /tmp/RtmpsdQtR8/org_init_example/analysis3/R into 
 
 # Folder locations, both on the returned environment and on org::project
 proj$results_today # Today's results folder
-#> [1] "/tmp/RtmpVi0nq9/org_init_example/results/2026-12-22/"
+#> [1] "/tmp/RtmpsdQtR8/org_init_example/results/2026-12-22/"
 proj$raw # Raw data folder
-#> [1] "/tmp/RtmpVi0nq9/org_init_example/raw/"
+#> [1] "/tmp/RtmpsdQtR8/org_init_example/raw/"
 org::project$results_today
-#> [1] "/tmp/RtmpVi0nq9/org_init_example/results/2026-12-22/"
+#> [1] "/tmp/RtmpsdQtR8/org_init_example/results/2026-12-22/"
 
 # Everything in home/R/ has been sourced into `env`
 proj$env$greet()
@@ -218,9 +219,9 @@ proj <- org::initialize_project(
   results_subfolder = "v01"
 )
 #> You are NOT sourcing into .GlobalEnv. All functions will be sourced into an environment that is returned from this function.
-#> Sourcing all code inside /tmp/RtmpVi0nq9/org_init_example/analysis3/R into 
+#> Sourcing all code inside /tmp/RtmpsdQtR8/org_init_example/analysis3/R into 
 proj$results_today
-#> [1] "/tmp/RtmpVi0nq9/org_init_example/results/v01/"
+#> [1] "/tmp/RtmpsdQtR8/org_init_example/results/v01/"
 
 unlink(file.path(tempdir(), "org_init_example"), recursive = TRUE)
 ```

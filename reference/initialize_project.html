@@ -15,7 +15,7 @@ you specify."><meta property="og:image" content="https://www.rwhite.no/org/logo.
 
     <a class="navbar-brand me-2" href="../index.html">org</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.22</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.23</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -172,8 +172,9 @@ that <code>results_subfolder</code> names.</p></li>
     <p><code>initialize_project()</code> performs the seven operations below, in this order.</p><ol><li><p>Creates necessary directories if they do not exist.</p></li>
 <li><p>Sets up date-based results organization, or the named folder that
 <code>results_subfolder</code> gives. It deletes each empty folder in <code>results</code>
-whose name holds a <code>YYYY-MM-DD</code> date. It keeps today's folder and the
-folder of the current run.</p></li>
+whose name holds a <code>YYYY-MM-DD</code> date. A folder that holds only hidden
+files counts as empty. It keeps today's folder and the folder of the
+current run.</p></li>
 <li><p>Handles path encoding for cross-platform compatibility.</p></li>
 <li><p>Stops if any file holds more code lines than <code>max_loc_per_file</code>.</p></li>
 <li><p>Stops if a package the code needs is missing, or installs it when
@@ -205,9 +206,9 @@ ICU gives under the <code>en_US.UTF-8</code> locale.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="../articles/org.html">vignette("org")</a></code> for the recommended project layout. Its "Team
-collaboration" section shows how to give one folder several possible
-paths.</p>
+    <div class="dont-index"><p><code><a href="../articles/org.html">vignette("org")</a></code> for the recommended project layout. Its "Work
+on several computers" section shows how to give one folder several
+possible paths.</p>
 <p>Other project setup:
 <code><a href="project.html">project</a></code>,
 <code><a href="set_results.html">set_results()</a></code>,
@@ -227,15 +228,15 @@ paths.</p>
 <span class="r-in"><span>  raw <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"org_init_example"</span>, <span class="st">"raw"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> You are NOT sourcing into .GlobalEnv. All functions will be sourced into an environment that is returned from this function.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Sourcing all code inside /tmp/RtmpVi0nq9/org_init_example/analysis3/R into </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Sourcing all code inside /tmp/RtmpsdQtR8/org_init_example/analysis3/R into </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Folder locations, both on the returned environment and on org::project</span></span></span>
 <span class="r-in"><span><span class="va">proj</span><span class="op">$</span><span class="va">results_today</span> <span class="co"># Today's results folder</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpVi0nq9/org_init_example/results/2026-12-22/"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpsdQtR8/org_init_example/results/2026-12-22/"</span>
 <span class="r-in"><span><span class="va">proj</span><span class="op">$</span><span class="va">raw</span> <span class="co"># Raw data folder</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpVi0nq9/org_init_example/raw/"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpsdQtR8/org_init_example/raw/"</span>
 <span class="r-in"><span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="project.html">project</a></span><span class="op">$</span><span class="va">results_today</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpVi0nq9/org_init_example/results/2026-12-22/"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpsdQtR8/org_init_example/results/2026-12-22/"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Everything in home/R/ has been sourced into `env`</span></span></span>
 <span class="r-in"><span><span class="va">proj</span><span class="op">$</span><span class="va">env</span><span class="op">$</span><span class="fu">greet</span><span class="op">(</span><span class="op">)</span></span></span>
@@ -248,9 +249,9 @@ paths.</p>
 <span class="r-in"><span>  results_subfolder <span class="op">=</span> <span class="st">"v01"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> You are NOT sourcing into .GlobalEnv. All functions will be sourced into an environment that is returned from this function.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Sourcing all code inside /tmp/RtmpVi0nq9/org_init_example/analysis3/R into </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Sourcing all code inside /tmp/RtmpsdQtR8/org_init_example/analysis3/R into </span>
 <span class="r-in"><span><span class="va">proj</span><span class="op">$</span><span class="va">results_today</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpVi0nq9/org_init_example/results/v01/"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpsdQtR8/org_init_example/results/v01/"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"org_init_example"</span><span class="op">)</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 </code></pre></div>

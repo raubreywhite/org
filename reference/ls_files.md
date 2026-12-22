@@ -40,8 +40,8 @@ A character vector of file and directory paths.
 ## See also
 
 [`vignette("org")`](https://www.rwhite.no/org/articles/org.md), whose
-"Troubleshooting" section uses this function to check which files a
-project will source.
+"When a function is missing" section uses this function to check which
+files a project will source.
 
 Other file utilities:
 [`loc_per_file()`](https://www.rwhite.no/org/reference/loc_per_file.md),
@@ -52,38 +52,23 @@ Other file utilities:
 ## Examples
 
 ``` r
-# \donttest{
-# List all files in current directory
-org::ls_files()
-#>  [1] "/home/runner/work/org/org/docs/reference/cat_to_filepath_function_factory.html"
-#>  [2] "/home/runner/work/org/org/docs/reference/check_max_loc_per_file.html"          
-#>  [3] "/home/runner/work/org/org/docs/reference/check_missing_packages.html"          
-#>  [4] "/home/runner/work/org/org/docs/reference/check_results_subfolder.html"         
-#>  [5] "/home/runner/work/org/org/docs/reference/create_project_folders.html"          
-#>  [6] "/home/runner/work/org/org/docs/reference/delete_empty_dated_folders.html"      
-#>  [7] "/home/runner/work/org/org/docs/reference/do_install_missing_packages.html"     
-#>  [8] "/home/runner/work/org/org/docs/reference/extract_packages.html"                
-#>  [9] "/home/runner/work/org/org/docs/reference/figures"                              
-#> [10] "/home/runner/work/org/org/docs/reference/find_missing_packages.html"           
-#> [11] "/home/runner/work/org/org/docs/reference/index.html"                           
-#> [12] "/home/runner/work/org/org/docs/reference/initialize_project.html"              
-#> [13] "/home/runner/work/org/org/docs/reference/initialize_project_folders.html"      
-#> [14] "/home/runner/work/org/org/docs/reference/is_loc_limit.html"                    
-#> [15] "/home/runner/work/org/org/docs/reference/is_one_nonempty_string.html"          
-#> [16] "/home/runner/work/org/org/docs/reference/loc_one_file.html"                    
-#> [17] "/home/runner/work/org/org/docs/reference/loc_per_file.html"                    
+home <- file.path(tempdir(), "org_ls_files_example")
+dir.create(file.path(home, "R"), recursive = TRUE)
+file.create(file.path(home, c("Run.R", "notes.txt", "R/table_1.R")))
+#> [1] TRUE TRUE TRUE
+
+# List all files and folders in one folder
+basename(org::ls_files(home))
+#> [1] "R"         "Run.R"     "notes.txt"
 
 # List only R files
-org::ls_files(regexp = "\\.R$")
-#> character(0)
+basename(org::ls_files(home, regexp = "\\.R$"))
+#> [1] "Run.R"
 
-# List files in multiple directories
-org::ls_files(c("dir1", "dir2"))
-#> [[1]]
-#> character(0)
-#> 
-#> [[2]]
-#> character(0)
-#> 
-# }
+# List files in several folders
+org::ls_files(c(home, file.path(home, "R")), regexp = "\\.R$")
+#> [1] "/tmp/RtmpsdQtR8/org_ls_files_example/Run.R"      
+#> [2] "/tmp/RtmpsdQtR8/org_ls_files_example/R/table_1.R"
+
+unlink(home, recursive = TRUE)
 ```
