@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 2026.12.26
+
+- [`words_per_file()`](https://www.rwhite.no/org/reference/words_per_file.md)
+  is new. It counts the authored words of `.Rmd`, `.qmd` and `.md`
+  files, without code, formulas, tables, comments and references. It
+  needs pandoc, which reads the files. The attribute `long_cells` lists
+  each table cell with more than `max_cell_words` words.
+
 ## Version 2026.12.23
 
 - Bug fix: [`path()`](https://www.rwhite.no/org/reference/path.md)

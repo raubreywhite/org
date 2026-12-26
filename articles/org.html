@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">org</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.23</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.26</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -168,7 +168,7 @@ apart.</li>
 <p>The table is in the folder of today:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="st">"results"</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "2026-12-22/table_1.csv"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "2026-12-26/table_1.csv"</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="project-folders">Project folders<a class="anchor" aria-label="anchor" href="#project-folders"></a>
@@ -180,7 +180,7 @@ apart.</li>
 <span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">data_raw</span></span>
 <span><span class="co">#&gt; [1] "data/"</span></span>
 <span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">results_today</span></span>
-<span><span class="co">#&gt; [1] "results/2026-12-22/"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "results/2026-12-26/"</span></span></code></pre></div>
 <p>A run on another day writes to another folder, so the older results
 stay. <code><a href="../reference/initialize_project.html">initialize_project()</a></code> deletes a folder with a date in
 its name only when it is empty. A hidden file, for example
@@ -213,7 +213,7 @@ project that is already initialized:</p>
 <code class="sourceCode R"><span><span class="fu">org</span><span class="fu">::</span><span class="fu"><a href="../reference/set_results.html">set_results</a></span><span class="op">(</span><span class="st">"results_sensitivity"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">org</span><span class="fu">::</span><span class="va"><a href="../reference/project.html">project</a></span><span class="op">$</span><span class="va">results_today</span></span>
-<span><span class="co">#&gt; [1] "results_sensitivity/2026-12-22/"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "results_sensitivity/2026-12-26/"</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -282,7 +282,7 @@ many lines of code. A blank line or a comment does not count.
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> These files hold more than 5 code lines:</span></span>
-<span><span class="co">#&gt;   /tmp/RtmpBCLQjK/org_vignette_1cb9d7a6749/analysis/R/table_1.R (9)</span></span>
+<span><span class="co">#&gt;   /tmp/Rtmp9vjznI/org_vignette_1de94f73ba8/analysis/R/table_1.R (9)</span></span>
 <span><span class="co">#&gt; Split them, or raise max_loc_per_file.</span></span></code></pre></div>
 </div>
 </div>

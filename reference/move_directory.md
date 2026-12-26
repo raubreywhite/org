@@ -49,6 +49,7 @@ Other file utilities:
 [`loc_per_file()`](https://www.rwhite.no/org/reference/loc_per_file.md),
 [`ls_files()`](https://www.rwhite.no/org/reference/ls_files.md),
 [`path()`](https://www.rwhite.no/org/reference/path.md),
+[`words_per_file()`](https://www.rwhite.no/org/reference/words_per_file.md),
 [`write_text()`](https://www.rwhite.no/org/reference/write_text.md)
 
 ## Examples

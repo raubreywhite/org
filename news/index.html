@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">org</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.23</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.26</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,6 +43,11 @@
       <small>Source: <a href="https://github.com/raubreywhite/org/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2026.12.26" id="version-20261226">Version 2026.12.26<a class="anchor" aria-label="anchor" href="#version-20261226"></a></h2>
+<ul><li>
+<code><a href="../reference/words_per_file.html">words_per_file()</a></code> is new. It counts the authored words of <code>.Rmd</code>, <code>.qmd</code> and <code>.md</code> files, without code, formulas, tables, comments and references. It needs pandoc, which reads the files. The attribute <code>long_cells</code> lists each table cell with more than <code>max_cell_words</code> words.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2026.12.23" id="version-20261223">Version 2026.12.23<a class="anchor" aria-label="anchor" href="#version-20261223"></a></h2>
 <ul><li>Bug fix: <code><a href="../reference/path.html">path()</a></code> replaces a run of three or more slashes with one slash. <code>path("folder//", "//file.txt")</code> returned <code>folder////file.txt</code>, and now returns <code>folder/file.txt</code>.</li>

@@ -47,6 +47,7 @@ Other file utilities:
 [`loc_per_file()`](https://www.rwhite.no/org/reference/loc_per_file.md),
 [`move_directory()`](https://www.rwhite.no/org/reference/move_directory.md),
 [`path()`](https://www.rwhite.no/org/reference/path.md),
+[`words_per_file()`](https://www.rwhite.no/org/reference/words_per_file.md),
 [`write_text()`](https://www.rwhite.no/org/reference/write_text.md)
 
 ## Examples
@@ -67,8 +68,8 @@ basename(org::ls_files(home, regexp = "\\.R$"))
 
 # List files in several folders
 org::ls_files(c(home, file.path(home, "R")), regexp = "\\.R$")
-#> [1] "/tmp/RtmpsdQtR8/org_ls_files_example/Run.R"      
-#> [2] "/tmp/RtmpsdQtR8/org_ls_files_example/R/table_1.R"
+#> [1] "/tmp/RtmpnUBg8A/org_ls_files_example/Run.R"      
+#> [2] "/tmp/RtmpnUBg8A/org_ls_files_example/R/table_1.R"
 
 unlink(home, recursive = TRUE)
 ```

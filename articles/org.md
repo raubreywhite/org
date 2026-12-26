@@ -90,7 +90,7 @@ The table is in the folder of today:
 
 ``` r
 list.files("results", recursive = TRUE)
-#> [1] "2026-12-22/table_1.csv"
+#> [1] "2026-12-26/table_1.csv"
 ```
 
 ## Project folders
@@ -104,7 +104,7 @@ org::project$home
 org::project$data_raw
 #> [1] "data/"
 org::project$results_today
-#> [1] "results/2026-12-22/"
+#> [1] "results/2026-12-26/"
 ```
 
 A run on another day writes to another folder, so the older results
@@ -142,7 +142,7 @@ changes the results folder of a project that is already initialized:
 org::set_results("results_sensitivity")
 
 org::project$results_today
-#> [1] "results_sensitivity/2026-12-22/"
+#> [1] "results_sensitivity/2026-12-26/"
 ```
 
 ## Work on several computers
@@ -220,7 +220,7 @@ org::initialize_project(
 )
 #> Error:
 #> ! These files hold more than 5 code lines:
-#>   /tmp/RtmpBCLQjK/org_vignette_1cb9d7a6749/analysis/R/table_1.R (9)
+#>   /tmp/Rtmp9vjznI/org_vignette_1de94f73ba8/analysis/R/table_1.R (9)
 #> Split them, or raise max_loc_per_file.
 ```
 

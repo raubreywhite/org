@@ -21,5 +21,7 @@
   : Move a directory and its contents
 - [`path()`](https://www.rwhite.no/org/reference/path.md) : Construct
   file path from components
+- [`words_per_file()`](https://www.rwhite.no/org/reference/words_per_file.md)
+  : Count the authored words in text files
 - [`write_text()`](https://www.rwhite.no/org/reference/write_text.md) :
   Write text to file
