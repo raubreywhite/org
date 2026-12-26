@@ -46,6 +46,7 @@ Other file utilities:
 \code{\link[=loc_per_file]{loc_per_file()}},
 \code{\link[=ls_files]{ls_files()}},
 \code{\link[=move_directory]{move_directory()}},
-\code{\link[=path]{path()}}
+\code{\link[=path]{path()}},
+\code{\link[=words_per_file]{words_per_file()}}
 }
 \concept{file utilities}

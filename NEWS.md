@@ -1,3 +1,7 @@
+# Version 2026.12.26
+
+- `words_per_file()` is new. It counts the authored words of `.Rmd`, `.qmd` and `.md` files, without code, formulas, tables, comments and references. It needs pandoc, which reads the files. The attribute `long_cells` lists each table cell with more than `max_cell_words` words.
+
 # Version 2026.12.23
 
 - Bug fix: `path()` replaces a run of three or more slashes with one slash. `path("folder//", "//file.txt")` returned `folder////file.txt`, and now returns `folder/file.txt`.

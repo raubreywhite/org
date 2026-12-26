@@ -32,6 +32,7 @@ reference:
     - ls_files
     - move_directory
     - path
+    - words_per_file
     - write_text
 
 authors:
