@@ -1,9 +1,9 @@
 # Count the code lines in R files
 
-`loc_per_file()` counts the code lines in each file. A code line is a
-physical line that is neither blank nor entirely a comment. The R parser
-identifies the comments, so a `#` inside a string does not hide a line,
-and a line inside a multi-line string still counts.
+`loc_per_file()` calls
+[`checkit::loc_per_file()`](https://www.rwhite.no/checkit/reference/loc_per_file.html),
+whose help page gives the rules of the count. A code line is a line that
+is neither blank nor entirely a comment.
 
 ## Usage
 
@@ -24,20 +24,8 @@ each value is the number of code lines in that file.
 
 ## Details
 
-Three rules decide whether a line counts:
-
-- A blank line does not count.
-
-- A line holding only a comment does not count. Roxygen lines are
-  comments.
-
-- Every other line counts, including a line inside a multi-line string,
-  and a line of code that ends with a comment.
-
-A regular expression alone cannot apply the second rule, because it
-cannot tell a comment from a `#` inside a string. `loc_per_file()` reads
-the comment positions from the parser instead, and it errors on a file
-that R cannot parse.
+The function needs the package checkit. Install it with
+`pak::pak("raubreywhite/checkit")`.
 
 ## See also
 
@@ -64,7 +52,7 @@ writeLines(c(
 ), f)
 
 org::loc_per_file(f) # 2
-#> /tmp/RtmpnUBg8A/org_loc_example.R 
+#> /tmp/Rtmp4Ui35g/org_loc_example.R 
 #>                                 2 
 
 unlink(f)

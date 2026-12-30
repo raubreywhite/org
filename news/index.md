@@ -1,5 +1,15 @@
 # Changelog
 
+## Version 2026.12.31
+
+- [`loc_per_file()`](https://www.rwhite.no/org/reference/loc_per_file.md)
+  and
+  [`words_per_file()`](https://www.rwhite.no/org/reference/words_per_file.md)
+  now call the functions of the same name in the package checkit, with
+  the same results. Install it with `pak::pak("raubreywhite/checkit")`.
+  [`initialize_project()`](https://www.rwhite.no/org/reference/initialize_project.md)
+  needs checkit only when `max_loc_per_file` is not `Inf`.
+
 ## Version 2026.12.26
 
 - [`words_per_file()`](https://www.rwhite.no/org/reference/words_per_file.md)

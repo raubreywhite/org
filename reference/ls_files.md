@@ -68,8 +68,8 @@ basename(org::ls_files(home, regexp = "\\.R$"))
 
 # List files in several folders
 org::ls_files(c(home, file.path(home, "R")), regexp = "\\.R$")
-#> [1] "/tmp/RtmpnUBg8A/org_ls_files_example/Run.R"      
-#> [2] "/tmp/RtmpnUBg8A/org_ls_files_example/R/table_1.R"
+#> [1] "/tmp/Rtmp4Ui35g/org_ls_files_example/Run.R"      
+#> [2] "/tmp/Rtmp4Ui35g/org_ls_files_example/R/table_1.R"
 
 unlink(home, recursive = TRUE)
 ```
