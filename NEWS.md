@@ -1,3 +1,7 @@
+# Version 2026.12.31
+
+- `loc_per_file()` and `words_per_file()` now call the functions of the same name in the package checkit, with the same results. Install it with `pak::pak("raubreywhite/checkit")`. `initialize_project()` needs checkit only when `max_loc_per_file` is not `Inf`.
+
 # Version 2026.12.26
 
 - `words_per_file()` is new. It counts the authored words of `.Rmd`, `.qmd` and `.md` files, without code, formulas, tables, comments and references. It needs pandoc, which reads the files. The attribute `long_cells` lists each table cell with more than `max_cell_words` words.

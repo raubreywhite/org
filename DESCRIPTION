@@ -1,6 +1,6 @@
 Package: org
 Title: Organising Projects
-Version: 2026.12.26
+Version: 2026.12.31
 Authors@R:
     c(
       person(
@@ -27,12 +27,13 @@ BugReports: https://github.com/raubreywhite/org/issues
 Encoding: UTF-8
 Config/Needs/website: raubreywhite/rwtemplate
 Imports: utils
-SystemRequirements: pandoc (https://pandoc.org)
-Suggests: testthat,
+Suggests: checkit (>= 2026.12.31),
+    testthat,
     knitr,
     rmarkdown,
     glue,
     pak
+Remotes: raubreywhite/checkit
 Roxygen: list(markdown = TRUE)
 VignetteBuilder: knitr
 Date/Publication: 2022-11-16 06:32:18 UTC

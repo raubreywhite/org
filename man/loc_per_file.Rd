@@ -14,26 +14,16 @@ A named integer vector, one element per path. Each name is the path,
 and each value is the number of code lines in that file.
 }
 \description{
-\code{loc_per_file()} counts the code lines in each file. A code line is a
-physical line that is neither blank nor entirely a comment. The R parser
-identifies the comments, so a \verb{#} inside a string does not hide a line, and
-a line inside a multi-line string still counts.
+\code{loc_per_file()} calls \code{\link[checkit:loc_per_file]{checkit::loc_per_file()}}, whose help page gives the
+rules of the count. A code line is a line that is neither blank nor entirely
+a comment.
 }
 \details{
-Three rules decide whether a line counts:
-\itemize{
-\item A blank line does not count.
-\item A line holding only a comment does not count. Roxygen lines are comments.
-\item Every other line counts, including a line inside a multi-line string, and
-a line of code that ends with a comment.
-}
-
-A regular expression alone cannot apply the second rule, because it cannot
-tell a comment from a \verb{#} inside a string. \code{loc_per_file()} reads the comment
-positions from the parser instead, and it errors on a file that R cannot
-parse.
+The function needs the package checkit. Install it with
+\code{pak::pak("raubreywhite/checkit")}.
 }
 \examples{
+\dontshow{if (org:::has_checkit()) withAutoprint(\{ # examplesIf}
 f <- file.path(tempdir(), "org_loc_example.R")
 writeLines(c(
   "# a comment, which does not count",
@@ -45,6 +35,7 @@ writeLines(c(
 org::loc_per_file(f) # 2
 
 unlink(f)
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=initialize_project]{initialize_project()}}, whose \code{max_loc_per_file} argument uses this

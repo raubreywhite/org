@@ -30,42 +30,16 @@ them.
 }
 }
 \description{
-\code{words_per_file()} counts the words that an author wrote in each R Markdown,
-Quarto or Markdown file. It also lists the table cells that hold too many
-words.
+\code{words_per_file()} calls \code{\link[checkit:words_per_file]{checkit::words_per_file()}}, whose help page tells
+what counts. It counts the words that an author wrote in each R Markdown,
+Quarto or Markdown file. It also lists the table cells with too many words.
 }
 \details{
-pandoc reads each file as Markdown, and the function counts the words of what
-pandoc read. A word is a run of characters without white space that holds a
-letter or a digit. A no-break space is white space.
-
-These parts count:
-\itemize{
-\item headings, paragraphs, lists, quotations and footnotes. The marker of a list
-item or footnote does not count.
-\item the text of links that is not the address itself, and the captions of images and tables.
-\item text inside \verb{<div>} and other blocks that are not a table.
-\item inline code: one word for each run without white space.
-}
-
-These parts do not count:
-\itemize{
-\item the YAML header, code blocks and chunks, and the values of inline \code{r} code.
-\item formulas, HTML comments, HTML tags and link targets.
-\item the cells of tables. The attribute \code{long_cells} lists the long ones.
-\item a section with the heading "References" or "Bibliography", up to the next
-heading of its level or higher. The section also ends with the quotation,
-list item, footnote, cell or \verb{<div>} that holds its heading.
-}
-
-A code fence or a comment without an end is ordinary text to pandoc, so its
-words count.
-
-The function needs pandoc. It uses the first one that it finds: on the search
-path, in the folder \code{RSTUDIO_PANDOC}, or in Quarto. It stops when there is no
-pandoc, when pandoc cannot read a file, and when a file is not UTF-8.
+The function needs the package checkit and the program pandoc. Install checkit
+with \code{pak::pak("raubreywhite/checkit")}.
 }
 \examples{
+\dontshow{if (org:::has_checkit()) withAutoprint(\{ # examplesIf}
 f <- file.path(tempdir(), "org_words_example.Rmd")
 writeLines(c(
   "# Two words",
@@ -87,6 +61,7 @@ org::words_per_file(f) # 6
 attr(org::words_per_file(f, max_cell_words = 4), "long_cells")
 
 unlink(f)
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=loc_per_file]{loc_per_file()}}, which counts the code lines in R files.
